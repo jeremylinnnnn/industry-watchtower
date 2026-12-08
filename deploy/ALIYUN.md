@@ -9,7 +9,7 @@
 ### 0.1 确认本地能跑通
 
 ```bash
-cd industry-watchingtower
+cd industry-watchtower
 source .venv/bin/activate   # Windows: .\.venv\Scripts\activate
 python src/main.py --run-once
 ```
@@ -40,7 +40,7 @@ git push origin main
 远程仓库地址（公开库可直接 clone）：
 
 ```text
-https://github.com/jeremylinnnnn/industry-watchingtower.git
+https://github.com/jeremylinnnnn/industry-watchtower.git
 ```
 
 ---
@@ -144,8 +144,8 @@ python3 --version
 ```bash
 mkdir -p /opt
 cd /opt
-git clone https://github.com/jeremylinnnnn/industry-watchingtower.git
-cd industry-watchingtower
+git clone https://github.com/jeremylinnnnn/industry-watchtower.git
+cd industry-watchtower
 ls -la
 ```
 
@@ -159,7 +159,7 @@ ls -la
 2. 克隆：
 
 ```bash
-git clone https://你的GitHub用户名:你的token@github.com/jeremylinnnnn/industry-watchingtower.git
+git clone https://你的GitHub用户名:你的token@github.com/jeremylinnnnn/industry-watchtower.git
 ```
 
 **方式 B：SSH 密钥**
@@ -172,7 +172,7 @@ cat ~/.ssh/id_ed25519.pub
 将输出公钥添加到 GitHub → Settings → SSH and GPG keys，然后：
 
 ```bash
-git clone git@github.com:jeremylinnnnn/industry-watchingtower.git
+git clone git@github.com:jeremylinnnnn/industry-watchtower.git
 ```
 
 ---
@@ -180,7 +180,7 @@ git clone git@github.com:jeremylinnnnn/industry-watchingtower.git
 ## 5. 创建虚拟环境并安装依赖
 
 ```bash
-cd /opt/industry-watchingtower
+cd /opt/industry-watchtower
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
@@ -194,7 +194,7 @@ pip install -r src/requirements.txt
 ## 6. 配置环境变量 `.env`
 
 ```bash
-cd /opt/industry-watchingtower
+cd /opt/industry-watchtower
 cp src/.env.example src/.env
 nano src/.env
 ```
@@ -279,7 +279,7 @@ DeepSeek（`api.deepseek.com`）与飞书（`open.feishu.cn`）在大陆 ECS 上
 ## 7. 单次联调（必须成功后再做常驻）
 
 ```bash
-cd /opt/industry-watchingtower
+cd /opt/industry-watchtower
 source .venv/bin/activate
 python src/main.py --run-once
 ```
@@ -319,13 +319,13 @@ grep -E '^[A-Z_]+=' src/.env | sed 's/=.*/=***/'
 项目已提供模板，直接复制：
 
 ```bash
-cp /opt/industry-watchingtower/deploy/industry-watchtower.service /etc/systemd/system/
+cp /opt/industry-watchtower/deploy/industry-watchtower.service /etc/systemd/system/
 systemctl daemon-reload
 ```
 
 服务文件要点：
 
-- `WorkingDirectory=/opt/industry-watchingtower`
+- `WorkingDirectory=/opt/industry-watchtower`
 - `EnvironmentFile` 加载 `.env`
 - `Environment=TZ=Asia/Shanghai` → **08:00 为北京时间**
 - `ExecStart` 运行 `python src/main.py`（**不要** 加 `--run-once`）
@@ -359,7 +359,7 @@ Scheduled daily job at 08:00 (server local time)
 ### 9.1 临时改执行时间
 
 ```bash
-nano /opt/industry-watchingtower/src/.env
+nano /opt/industry-watchtower/src/.env
 ```
 
 将 `SCHEDULE_TIME` 改为 **当前北京时间 2～3 分钟后**（24 小时制，如 `14:35`）。
@@ -374,7 +374,7 @@ journalctl -u industry-watchtower -f
 ### 9.2 改回正式时间
 
 ```bash
-nano /opt/industry-watchingtower/src/.env
+nano /opt/industry-watchtower/src/.env
 # SCHEDULE_TIME=08:00
 systemctl restart industry-watchtower
 ```
@@ -389,12 +389,12 @@ systemctl restart industry-watchtower
 | 重启服务 | `systemctl restart industry-watchtower` |
 | 停止服务 | `systemctl stop industry-watchtower` |
 | 最近 100 行日志 | `journalctl -u industry-watchtower -n 100 --no-pager` |
-| 手动跑一次 | `cd /opt/industry-watchingtower && source .venv/bin/activate && python src/main.py --run-once` |
+| 手动跑一次 | `cd /opt/industry-watchtower && source .venv/bin/activate && python src/main.py --run-once` |
 
 ### 10.1 更新代码（本机 push 后，在 ECS 执行）
 
 ```bash
-cd /opt/industry-watchingtower
+cd /opt/industry-watchtower
 git pull
 source .venv/bin/activate
 pip install -r src/requirements.txt
@@ -433,7 +433,7 @@ systemctl restart industry-watchtower
 A：执行过 `systemctl enable` 后会随系统启动。
 
 **Q：能否用 `cron` 代替 `schedule`？**  
-A：可以。例如每天 8 点：`0 8 * * * cd /opt/industry-watchingtower && .venv/bin/python src/main.py --run-once`。当前项目默认用 `src/main.py` 内建 `schedule` + systemd 常驻。
+A：可以。例如每天 8 点：`0 8 * * * cd /opt/industry-watchtower && .venv/bin/python src/main.py --run-once`。当前项目默认用 `src/main.py` 内建 `schedule` + systemd 常驻。
 
 **Q：本地要梯子才能用 NewsAPI，云上怎么办？**  
 A：大陆地域 ECS 往往同样访问不了 `newsapi.org`。优先买 **香港/新加坡** 实例；部署后用第 6.5 节的 `curl` 测 API。若 JSON 提示 localhost/upgrade，是 NewsAPI 套餐限制，需付费或换新闻源。
@@ -448,7 +448,7 @@ systemctl stop industry-watchtower
 systemctl disable industry-watchtower
 rm /etc/systemd/system/industry-watchtower.service
 systemctl daemon-reload
-# 可选：rm -rf /opt/industry-watchingtower
+# 可选：rm -rf /opt/industry-watchtower
 ```
 
 ---
@@ -457,9 +457,9 @@ systemctl daemon-reload
 
 | 路径 | 说明 |
 |------|------|
-| `/opt/industry-watchingtower` | 项目根目录 |
-| `/opt/industry-watchingtower/src/.env` | 密钥配置（勿泄露） |
-| `/opt/industry-watchingtower/.venv` | Python 虚拟环境 |
+| `/opt/industry-watchtower` | 项目根目录 |
+| `/opt/industry-watchtower/src/.env` | 密钥配置（勿泄露） |
+| `/opt/industry-watchtower/.venv` | Python 虚拟环境 |
 | `/etc/systemd/system/industry-watchtower.service` | systemd 服务 |
 | `deploy/industry-watchtower.service` | 仓库内服务模板 |
 | `deploy/ALIYUN.md` | 本文档 |
