@@ -1,0 +1,17 @@
+[Unit]
+Description=Industry Watchtower daily AI digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/industry-watchingtower
+EnvironmentFile=/opt/industry-watchingtower/src/.env
+Environment=TZ=Asia/Shanghai
+ExecStart=/opt/industry-watchingtower/.venv/bin/python src/main.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

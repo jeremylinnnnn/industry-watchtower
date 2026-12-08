@@ -1,0 +1,25 @@
+# Secrets & environment
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+
+# Local docs (not for GitHub)
+docs/
+
+# OS & editor / local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+*.log
